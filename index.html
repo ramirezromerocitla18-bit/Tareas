@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entornos Virtuales de Aprendizaje | EVA</title>
+  <style>
+    /* =========================
+       PALETA Y VARIABLES
+    ==========================*/
+    :root {
+      --azul-principal: #1e6091;     /* confianza */
+      --verde-secundario: #52b69a;   /* equilibrio */
+      --morado-acento: #6a4c93;      /* innovación */
+      --amarillo-destacado: #ffd166; /* motivación */
+      --fondo-claro: #f8f9fa;
+      --texto-oscuro: #2b2b2b;
+      --blanco: #ffffff;
+    }
+
+    /* =========================
+       ESTILOS GENERALES
+    ==========================*/
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background-color: var(--fondo-claro);
+      color: var(--texto-oscuro);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      font-weight: 700;
+    }
+
+    p {
+      font-size: 1.05rem;
+    }
+
+    /* =========================
+       ENCABEZADO
+    ==========================*/
+    header {
+      background: linear-gradient(135deg, var(--azul-principal), var(--morado-acento));
+      color: var(--blanco);
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    header p {
+      max-width: 900px;
+      margin: auto;
+      font-size: 1.2rem;
+    }
+
+    /* =========================
+       NAVEGACIÓN
+    ==========================*/
+    nav {
+      background-color: var(--blanco);
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      padding: 1.2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--azul-principal);
+      font-weight: 600;
+      font-size: 1.05rem;
+    }
+
+    nav a:hover {
+      color: var(--morado-acento);
+    }
+
+    /* =========================
+       SECCIONES
+    ==========================*/
+    section {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 2.2rem;
+      color: var(--azul-principal);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    section h2::after {
+      content: '';
+      width: 90px;
+      height: 4px;
+      background-color: var(--amarillo-destacado);
+      display: block;
+      margin: 0.8rem auto 0;
+      border-radius: 5px;
+    }
+
+    /* =========================
+       TARJETAS
+    ==========================*/
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .card {
+      background-color: var(--blanco);
+      padding: 2.2rem;
+      border-radius: 18px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-top: 6px solid var(--verde-secundario);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 36px rgba(0,0,0,0.12);
+    }
+
+    .card h3 {
+      color: var(--morado-acento);
+      margin-bottom: 0.8rem;
+    }
+
+    /* =========================
+       MULTIMEDIA
+    ==========================*/
+    .media {
+      text-align: center;
+    }
+
+    .media iframe {
+      width: 100%;
+      max-width: 760px;
+      height: 420px;
+      border-radius: 18px;
+      border: 5px solid var(--verde-secundario);
+      margin-top: 1.5rem;
+    }
+
+    /* =========================
+       GAMIFICACIÓN
+    ==========================*/
+    .quiz {
+      background: linear-gradient(135deg, var(--verde-secundario), var(--azul-principal));
+      color: var(--blanco);
+      padding: 2.5rem;
+      border-radius: 20px;
+      max-width: 750px;
+      margin: 3rem auto;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.15);
+    }
+
+    .quiz h3 {
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+
+    .quiz label {
+      display: block;
+      margin: 0.7rem 0;
+      font-size: 1.05rem;
+    }
+
+    .quiz button {
+      display: block;
+      margin: 1.5rem auto 0;
+      background-color: var(--amarillo-destacado);
+      color: #000;
+      border: none;
+      padding: 0.7rem 1.8rem;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .quiz button:hover {
+      background-color: #ffca3a;
+    }
+
+    /* =========================
+       PIE DE PÁGINA
+    ==========================*/
+    footer {
+      background-color: var(--azul-principal);
+      color: var(--blanco);
+      text-align: center;
+      padding: 2.5rem 1rem;
+      margin-top: 5rem;
+    }
+
+    footer p {
+      margin: 0;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Entornos Virtuales de Aprendizaje</h1>
+  <p>
+    Plataforma educativa digital diseñada para analizar la importancia actual de los entornos virtuales de aprendizaje, integrando principios pedagógicos, tecnológicos y de diseño instruccional a nivel de educación superior.
+  </p>
+</header>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#importancia">Importancia</a>
+  <a href="#herramientas">Herramientas</a>
+  <a href="#conclusion">Conclusión</a>
+</nav>
+
+<section id="inicio">
+  <h2>Introducción general</h2>
+  <p>
+    Los entornos virtuales de aprendizaje (EVA) se han convertido en un componente esencial de los modelos educativos contemporáneos, al responder a los cambios tecnológicos, sociales y pedagógicos que caracterizan a la educación del siglo XXI. Estos espacios digitales permiten diversificar las estrategias de enseñanza, ampliar el acceso al conocimiento y fortalecer el aprendizaje autónomo y significativo.
+  </p>
+  <p>
+    El presente entorno virtual integra los contenidos abordados en la asignatura, relacionados con la educación digital, el diseño instruccional y el uso pedagógico de las tecnologías de la información y la comunicación, con el propósito de ejemplificar su aplicación práctica en un contexto educativo real.
+  </p>
+</section>
+
+<section id="importancia">
+  <h2>Importancia de los entornos virtuales de aprendizaje</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Accesibilidad y flexibilidad</h3>
+      <p>
+        Los EVA eliminan las barreras de tiempo y espacio, permitiendo a los estudiantes acceder a los contenidos educativos desde cualquier lugar y en cualquier momento, favoreciendo la inclusión y la continuidad del aprendizaje.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Aprendizaje centrado en el estudiante</h3>
+      <p>
+        Estos entornos promueven un rol activo del estudiante en la construcción de su conocimiento, fortaleciendo la autonomía, la autorregulación y la responsabilidad sobre su propio proceso de aprendizaje.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Innovación pedagógica</h3>
+      <p>
+        La integración de recursos multimedia, herramientas digitales y estrategias de gamificación contribuye a generar experiencias educativas dinámicas, motivadoras y alineadas con las competencias digitales actuales.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="herramientas">
+  <h2>Herramientas virtuales para el aprendizaje</h2>
+
+  <div class="media">
+    <h3>Recurso multimedia: video explicativo</h3>
+    <p>
+      El recurso audiovisual permite presentar la información de manera clara y atractiva, facilitando la comprensión de conceptos clave relacionados con los entornos virtuales de aprendizaje y su impacto en la educación superior.
+    </p>
+    <iframe width="756" height="425" src="https://www.youtube.com/embed/NysE4KdfdaY" title="EVA (Entornos Virtuales de Aprendizaje)" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+
+  <div class="media" style="margin-top:4rem;">
+    <h3>Presentación interactiva</h3>
+    <p>
+      Las presentaciones digitales favorecen la organización estructurada de la información mediante esquemas, gráficos y elementos visuales. Este tipo de recurso apoya la comprensión progresiva de los contenidos y permite al estudiante revisar la información de manera autónoma.
+    </p>
+    <iframe width="756" height="425" src="https://www.youtube.com/embed/N2a5Vvua8jU" title="Entornos Virtuales de Aprendizaje" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+
+  <div class="media" style="margin-top:4rem;">
+    <h3>Infografía educativa</h3>
+    <p>
+      Las infografías constituyen un recurso visual que sintetiza información relevante de forma clara y atractiva. En los entornos virtuales de aprendizaje, este tipo de material favorece la retención de conceptos clave y estimula el pensamiento visual.
+    </p>
+    <iframe src="https://www.canva.com/design/DAF-example/view?embed" allowfullscreen></iframe>
+  </div>
+
+  <div class="quiz">
+    <h3>Actividad de gamificación</h3>
+    <p><strong>Pregunta:</strong> ¿Cuál es uno de los principales beneficios de los entornos virtuales de aprendizaje?</p>
+    <label><input type="radio" name="eva" /> Restringir el acceso a la información</label>
+    <label><input type="radio" name="eva" /> Promover el aprendizaje autónomo</label>
+    <label><input type="radio" name="eva" /> Sustituir completamente la educación presencial</label>
+    <button onclick="alert('Respuesta correcta. Los EVA fortalecen el aprendizaje autónomo y significativo.')">Responder</button>
+  </div>
+</section>
+
+<section id="conclusion">
+  <h2>Conclusión</h2>
+  <p>
+    Los entornos virtuales de aprendizaje representan una respuesta educativa pertinente frente a los desafíos actuales de la educación superior. Su diseño e implementación permiten integrar de manera coherente los principios pedagógicos, tecnológicos y gráficos necesarios para favorecer procesos de enseñanza-aprendizaje significativos y centrados en el estudiante.
+  </p>
+  <p>
+    En este entorno virtual se aplicaron criterios de diseño gráfico basados en la psicología del color, la jerarquía visual y el equilibrio estético, así como herramientas digitales orientadas a la interacción y la motivación. De esta manera, se evidencia el potencial de los EVA como espacios clave para el desarrollo de competencias digitales y el aprendizaje permanente.
+  </p>
+</section>
+
+<footer>
+  <p>Entorno Virtual de Aprendizaje · Proyecto académico</p>
+
+</body>
+</html>
